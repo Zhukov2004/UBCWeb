@@ -30,7 +30,6 @@ export default function CoreTeamGenPage() {
           ? 'http://localhost:5000'
           : 'https://ubc-backend-4gtj.onrender.com';
 
-        // Gọi đúng route API collection gen tương ứng (ví dụ: /api/gens/4)
         const response = await fetch(`${API_URL}/api/gens/${gen}`);
         const data = await response.json();
         
@@ -125,7 +124,7 @@ export default function CoreTeamGenPage() {
             Gen {gen} - UNETI Book Club
           </h1>
           <p className="text-slate-600 text-sm sm:text-base font-medium">
-            Danh sách thủ lĩnh và ban cán sự cốt cán thế hệ Gen {gen}.
+            Danh sách thủ lĩnh và ban cán sự cốt cán thế hệ Gen {gen}. (Tổng số: {filteredMembers.length} thành viên)
           </p>
         </div>
 
@@ -199,61 +198,96 @@ export default function CoreTeamGenPage() {
 
         {/* LƯỚI HIỂN THỊ THÀNH VIÊN */}
         {!loading && !error && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentMembers.length > 0 ? (
-              currentMembers.map((member, idx) => {
-                const name = member.hoVaTen || member['Họ và tên'] || 'Chưa cập nhật';
-                const role = member.chucVu || member['Chức vụ'] || 'Thành viên BCN';
-                const department = member.ban || member.Ban || '---';
-                const classNameVal = member.lop || member['Lớp'] || '---';
-                const phone = member.soDienThoai || member['Số điện thoại'] || '---';
-                const avatar = member.anhThe || member.anh || '';
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {currentMembers.length > 0 ? (
+                currentMembers.map((member, idx) => {
+                  const name = member.hoVaTen || member['Họ và tên'] || 'Chưa cập nhật';
+                  const role = member.chucVu || member['Chức vụ'] || 'Thành viên BCN';
+                  const department = member.ban || member.Ban || '---';
+                  const classNameVal = member.lop || member['Lớp'] || '---';
+                  const phone = member.soDienThoai || member['Số điện thoại'] || '---';
+                  const avatar = member.anhThe || member.anh || '';
 
-                return (
-                  <div 
-                    key={member._id || `member-${idx}`}
-                    className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-                  >
-                    <div>
-                      <div className="flex items-center gap-4 mb-4">
-                        {avatar ? (
-                          <img src={avatar} alt={name} className="w-14 h-14 rounded-2xl object-cover border border-amber-100" />
-                        ) : (
-                          <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#800020] font-black text-xl flex items-center justify-center border border-amber-100 group-hover:bg-[#800020] group-hover:text-white transition-all">
-                            {name.charAt(0).toUpperCase()}
+                  return (
+                    <div 
+                      key={member._id || `member-${idx}`}
+                      className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                    >
+                      <div>
+                        <div className="flex items-center gap-4 mb-4">
+                          {avatar ? (
+                            <img 
+                              src={avatar} 
+                              alt={name} 
+                              onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src = '';
+                              }}
+                              className="w-14 h-14 rounded-2xl object-cover border border-amber-100" 
+                            />
+                          ) : (
+                            <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#800020] font-black text-xl flex items-center justify-center border border-amber-100 group-hover:bg-[#800020] group-hover:text-white transition-all">
+                              {name.charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                          
+                          <div className="flex-1 min-w-0">
+                            <h3 className="text-base font-bold text-slate-800 truncate">{name}</h3>
+                            <p className="text-xs font-extrabold text-[#800020] mt-0.5">{role}</p>
+                            <span className="inline-block mt-1 text-[10px] font-bold bg-red-50 text-[#800020] px-2 py-0.5 rounded border border-red-100">
+                              Ban {department}
+                            </span>
                           </div>
-                        )}
-                        
-                        <div className="flex-1 min-w-0">
-                          <h3 className="text-base font-bold text-slate-800 truncate">{name}</h3>
-                          <p className="text-xs font-extrabold text-[#800020] mt-0.5">{role}</p>
-                          <span className="inline-block mt-1 text-[10px] font-bold bg-red-50 text-[#800020] px-2 py-0.5 rounded border border-red-100">
-                            Ban {department}
-                          </span>
+                        </div>
+
+                        <div className="space-y-1.5 text-xs text-slate-500 mb-4 border-t border-slate-100 pt-3">
+                          <p className="flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 text-slate-400" /> Lớp: <span className="font-semibold text-slate-700">{classNameVal}</span></p>
+                          <p className="flex items-center gap-2">📞 SĐT: <span className="font-semibold text-slate-700 font-mono">{phone}</span></p>
                         </div>
                       </div>
 
-                      <div className="space-y-1.5 text-xs text-slate-500 mb-4 border-t border-slate-100 pt-3">
-                        <p className="flex items-center gap-2"><BookOpen className="w-3.5 h-3.5 text-slate-400" /> Lớp: <span className="font-semibold text-slate-700">{classNameVal}</span></p>
-                        <p className="flex items-center gap-2">📞 SĐT: <span className="font-semibold text-slate-700 font-mono">{phone}</span></p>
-                      </div>
+                      <button 
+                        onClick={() => setSelectedMember(member)}
+                        className="w-full py-2 bg-slate-50 hover:bg-[#800020] hover:text-white text-slate-700 font-bold text-xs rounded-xl transition-all border border-slate-200 hover:border-[#800020] cursor-pointer"
+                      >
+                        Xem chi tiết hồ sơ
+                      </button>
                     </div>
+                  );
+                })
+              ) : (
+                <div className="col-span-full text-center py-16 text-slate-400 font-medium text-sm">
+                  Không tìm thấy thành viên Gen {gen} phù hợp với bộ lọc.
+                </div>
+              )}
+            </div>
 
-                    <button 
-                      onClick={() => setSelectedMember(member)}
-                      className="w-full py-2 bg-slate-50 hover:bg-[#800020] hover:text-white text-slate-700 font-bold text-xs rounded-xl transition-all border border-slate-200 hover:border-[#800020] cursor-pointer"
-                    >
-                      Xem chi tiết hồ sơ
-                    </button>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="col-span-full text-center py-16 text-slate-400 font-medium text-sm">
-                Không tìm thấy thành viên Gen {gen} phù hợp với bộ lọc.
+            {/* THANH PHÂN TRANG (PAGINATION) */}
+            {totalPages > 1 && (
+              <div className="flex justify-center items-center gap-3 mt-10">
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" /> Trang trước
+                </button>
+
+                <span className="text-xs font-bold text-slate-600 px-3">
+                  Trang <span className="text-[#800020] font-black">{currentPage}</span> / {totalPages}
+                </span>
+
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                  className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm cursor-pointer"
+                >
+                  Trang sau <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             )}
-          </div>
+          </>
         )}
 
         {/* MODAL CHI TIẾT */}
@@ -268,8 +302,12 @@ export default function CoreTeamGenPage() {
               </button>
 
               <div className="text-center mb-6">
-                <div className="w-24 h-24 rounded-full bg-[#800020] text-white font-black text-3xl flex items-center justify-center mx-auto mb-3 shadow-md">
-                  {(selectedMember.hoVaTen || selectedMember['Họ và tên'])?.charAt(0)}
+                <div className="w-24 h-24 rounded-full bg-[#800020] text-white font-black text-3xl flex items-center justify-center mx-auto mb-3 shadow-md overflow-hidden">
+                  {selectedMember.anhThe || selectedMember.anh ? (
+                    <img src={selectedMember.anhThe || selectedMember.anh} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    (selectedMember.hoVaTen || selectedMember['Họ và tên'])?.charAt(0)
+                  )}
                 </div>
                 <h2 className="text-xl font-black text-slate-800">{selectedMember.hoVaTen || selectedMember['Họ và tên']}</h2>
                 <p className="text-xs font-bold text-[#800020] uppercase tracking-wider mt-1">

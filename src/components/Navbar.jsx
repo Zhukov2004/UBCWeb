@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { User, LogOut, Users, ShieldAlert, ChevronDown, Award, Settings, UserCheck, Edit3, Calendar } from 'lucide-react';
+import { User, LogOut, Users, ShieldAlert, ChevronDown, Award, Settings, UserCheck, Edit3, Calendar, Crown } from 'lucide-react'; // ✅ Đã thêm Crown vào đây
 
 export default function Navbar() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -277,6 +277,13 @@ export default function Navbar() {
                       >
                         <UserCheck className="w-4 h-4 text-indigo-600" /> Quản lý Tài khoản
                       </Link>
+                      {/* ✅ Thêm đường dẫn Quản lý Ban Cán Sự ở đây */}
+    <Link 
+      to="/admin/core-team" 
+      className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-amber-500 transition-colors"
+    >
+      <Crown className="w-4 h-4 text-amber-500" /> Quản lý Ban Cán Sự
+    </Link>
                     </>
                   )}
 

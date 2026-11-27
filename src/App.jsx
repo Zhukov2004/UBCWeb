@@ -11,6 +11,10 @@ import Profile from './pages/Profile';
 import About from './pages/public/About';
 import ShiftManagement from './pages/public/ShiftManagement';
 import AdminShifts from './pages/admin/AdminShifts';
+import AdminCoreTeam from './pages/admin/AdminCoreTeam.jsx';
+
+// Trong phần định nghĩa Routes:
+
 export default function App() {
   return (
     <Router>
@@ -28,6 +32,7 @@ export default function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/about" element={<About />} />
         <Route path="/shifts" element={<ShiftManagement />} />
+        <Route path="/admin/core-team" element={<AdminCoreTeam />} />
       </Routes>
     </Router>
   );
